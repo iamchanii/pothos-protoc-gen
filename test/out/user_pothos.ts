@@ -225,6 +225,35 @@ export const UserV1UserRef = builder.objectRef<User>('UserV1User').implement({
       deprecationReason: undefined,
     }),
     /**
+     * Map fields whose proto scalars map to the same GraphQL scalar.
+     *
+     * @generated from field: map<string, string> labels = 11;
+     */
+    labels: t.field({
+      type: ['StringMapEntry'],
+      resolve: (parent) =>
+        Object.entries(parent.labels).map(([key, value]) => ({
+          key: String(key),
+          value: value,
+        })),
+      description:
+        'Map fields whose proto scalars map to the same GraphQL scalar.',
+      deprecationReason: undefined,
+    }),
+    /**
+     * @generated from field: map<string, int64> scores = 12;
+     */
+    scores: t.field({
+      type: ['StringMapEntry'],
+      resolve: (parent) =>
+        Object.entries(parent.scores).map(([key, value]) => ({
+          key: String(key),
+          value: value,
+        })),
+      description: undefined,
+      deprecationReason: undefined,
+    }),
+    /**
      * @generated from field: google.protobuf.Struct metadata = 9;
      */
     metadata: t.field({
@@ -535,6 +564,25 @@ export const UserV1UserInputRef = builder
         deprecationReason: undefined,
       }),
       /**
+       * Map fields whose proto scalars map to the same GraphQL scalar.
+       *
+       * @generated from field: map<string, string> labels = 11;
+       */
+      labels: t.field({
+        type: ['StringMapEntryInput'],
+        description:
+          'Map fields whose proto scalars map to the same GraphQL scalar.',
+        deprecationReason: undefined,
+      }),
+      /**
+       * @generated from field: map<string, int64> scores = 12;
+       */
+      scores: t.field({
+        type: ['StringMapEntryInput'],
+        description: undefined,
+        deprecationReason: undefined,
+      }),
+      /**
        * @generated from field: google.protobuf.Struct metadata = 9;
        */
       metadata: t.field({
@@ -744,6 +792,20 @@ export function makeUserV1UserInput(input: any): User {
             makeUserV1User_AddressInput(value),
           ]),
         )
+      : null,
+    /**
+     * Map fields whose proto scalars map to the same GraphQL scalar.
+     *
+     * @generated from field: map<string, string> labels = 11;
+     */
+    labels: input?.labels
+      ? Object.fromEntries(input?.labels?.map(({ key, value }) => [key, value]))
+      : null,
+    /**
+     * @generated from field: map<string, int64> scores = 12;
+     */
+    scores: input?.scores
+      ? Object.fromEntries(input?.scores?.map(({ key, value }) => [key, value]))
       : null,
     /**
      * @generated from field: google.protobuf.Struct metadata = 9;

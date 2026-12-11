@@ -74,6 +74,18 @@ export declare type User = Message<'user.v1.User'> & {
   addresses: { [key: string]: User_Address };
 
   /**
+   * Map fields whose proto scalars map to the same GraphQL scalar.
+   *
+   * @generated from field: map<string, string> labels = 11;
+   */
+  labels: { [key: string]: string };
+
+  /**
+   * @generated from field: map<string, int64> scores = 12;
+   */
+  scores: { [key: string]: bigint };
+
+  /**
    * @generated from field: google.protobuf.Struct metadata = 9;
    */
   metadata?: JsonObject;

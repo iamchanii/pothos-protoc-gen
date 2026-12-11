@@ -669,6 +669,18 @@ type Query {
   ): UserV1UserList
 }
 
+"""Key-value pair for the map field scores of INT64."""
+type StringMapEntry {
+  key: String!
+  value: String!
+}
+
+"""Key-value pair for the map field scores of INT64."""
+input StringMapEntryInput {
+  key: String!
+  value: String!
+}
+
 """
 Key-value pair for the map field reactionStatuses of board.v1.PostStatus.
 """
@@ -763,11 +775,15 @@ type UserV1User {
   favoriteNumbers: [String!]
   id: ID!
 
+  """Map fields whose proto scalars map to the same GraphQL scalar."""
+  labels: [StringMapEntry!]
+
   """Map field with scalar value type."""
   loginCounts: [IntMapEntry!]
   metadata: GoogleProtobufStruct
   name: String
   rawId: String
+  scores: [StringMapEntry!]
   status: UserV1UserStatus
 }
 
@@ -800,10 +816,14 @@ input UserV1UserInput {
   favoriteNumbers: [String!]
   id: String
 
+  """Map fields whose proto scalars map to the same GraphQL scalar."""
+  labels: [StringMapEntryInput!]
+
   """Map field with scalar value type."""
   loginCounts: [IntMapEntryInput!]
   metadata: GoogleProtobufStructInput
   name: String
+  scores: [StringMapEntryInput!]
   status: UserV1UserStatus
 }
 

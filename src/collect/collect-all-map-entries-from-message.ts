@@ -1,5 +1,4 @@
-import { type DescMessage, ScalarType } from '@bufbuild/protobuf';
-import { pascalCase } from 'change-case';
+import type { DescMessage } from '@bufbuild/protobuf';
 import { mapProtoToGraphQLScalar } from '../helpers/map-proto-to-graphql-scalar.js';
 import type { MapEntry } from './types.js';
 
@@ -20,7 +19,7 @@ import type { MapEntry } from './types.js';
  * The descriptor name is determined differently based on the map kind:
  * - For 'enum': Uses the enum's type name
  * - For 'message': Uses the message's type name
- * - For 'scalar': Uses the pascal-cased string representation of the ScalarType
+ * - For 'scalar': Uses the mapped GraphQL scalar name, so proto scalars sharing a GraphQL scalar share an entry
  */
 export function collectAllMapEntriesFromMessages(
   messages: Iterable<DescMessage>,
@@ -36,7 +35,7 @@ export function collectAllMapEntriesFromMessages(
             case 'message':
               return field.message.typeName;
             case 'scalar':
-              return pascalCase(ScalarType[field.scalar]);
+              return mapProtoToGraphQLScalar(field.scalar);
           }
         })();
 

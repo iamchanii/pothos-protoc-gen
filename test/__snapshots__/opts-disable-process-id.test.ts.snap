@@ -172,6 +172,24 @@ export const UserV1UserRef = builder.objectRef<User>('UserV1User').implement({
       deprecationReason: undefined,
     }),
     /**
+     * @generated from field: map<string, string> labels = 11;
+     */
+    labels: t.field({
+      type: ["StringMapEntry"],
+      resolve: (parent) => Object.entries(parent.labels).map(([key, value]) => ({ key: String(key), value: value })),
+      description: undefined,
+      deprecationReason: undefined,
+    }),
+    /**
+     * @generated from field: map<string, int64> scores = 12;
+     */
+    scores: t.field({
+      type: ["StringMapEntry"],
+      resolve: (parent) => Object.entries(parent.scores).map(([key, value]) => ({ key: String(key), value: value })),
+      description: undefined,
+      deprecationReason: undefined,
+    }),
+    /**
      * @generated from field: google.protobuf.Struct metadata = 9;
      */
     metadata: t.field({
@@ -424,6 +442,22 @@ export const UserV1UserInputRef = builder.inputRef<User>('UserV1UserInput').impl
       deprecationReason: undefined,
     }),
     /**
+     * @generated from field: map<string, string> labels = 11;
+     */
+    labels: t.field({
+      type: ["StringMapEntryInput"],
+      description: undefined,
+      deprecationReason: undefined,
+    }),
+    /**
+     * @generated from field: map<string, int64> scores = 12;
+     */
+    scores: t.field({
+      type: ["StringMapEntryInput"],
+      description: undefined,
+      deprecationReason: undefined,
+    }),
+    /**
      * @generated from field: google.protobuf.Struct metadata = 9;
      */
     metadata: t.field({
@@ -583,6 +617,14 @@ export function makeUserV1UserInput(input: any): User {
      * @generated from field: map<string, user.v1.User.Address> addresses = 8;
      */
     addresses: input?.addresses ? Object.fromEntries(input?.addresses?.map(({ key, value }) => [key, makeUserV1User_AddressInput(value)])) : null,
+    /**
+     * @generated from field: map<string, string> labels = 11;
+     */
+    labels: input?.labels ? Object.fromEntries(input?.labels?.map(({ key, value }) => [key, value])) : null,
+    /**
+     * @generated from field: map<string, int64> scores = 12;
+     */
+    scores: input?.scores ? Object.fromEntries(input?.scores?.map(({ key, value }) => [key, value])) : null,
     /**
      * @generated from field: google.protobuf.Struct metadata = 9;
      */
@@ -2054,6 +2096,17 @@ export const IntMapEntryRef = builder.objectRef<{ key: string; value: number }>(
 });
 
 /**
+ * @generated from field: map<string, int64> scores = 12;
+ */
+export const StringMapEntryRef = builder.objectRef<{ key: string; value: string }>('StringMapEntry').implement({
+  description: "Key-value pair for the map field scores of INT64.",
+  fields: t => ({
+    key: t.exposeString('key', { nullable: false }),
+    value: t.expose('value', { type: 'String', nullable: false }),
+  }),
+});
+
+/**
  * @generated from field: map<string, int32> view_counts = 7;
  */
 export const IntMapEntryInputRef = builder.inputRef<{ key: string; value: number }>('IntMapEntryInput').implement({
@@ -2061,6 +2114,17 @@ export const IntMapEntryInputRef = builder.inputRef<{ key: string; value: number
   fields: t => ({
     key: t.string({ required: true }),
     value: t.field({ type: 'Int', required: true }),
+  }),
+});
+
+/**
+ * @generated from field: map<string, int64> scores = 12;
+ */
+export const StringMapEntryInputRef = builder.inputRef<{ key: string; value: string }>('StringMapEntryInput').implement({
+  description: "Key-value pair for the map field scores of INT64.",
+  fields: t => ({
+    key: t.string({ required: true }),
+    value: t.field({ type: 'String', required: true }),
   }),
 });
 

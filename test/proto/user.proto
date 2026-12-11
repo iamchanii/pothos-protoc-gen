@@ -34,6 +34,10 @@ message User {
   // Map field with message value type.
   map<string, Address> addresses = 8;
 
+  // Map fields whose proto scalars map to the same GraphQL scalar.
+  map<string, string> labels = 11;
+  map<string, int64> scores = 12;
+
   // Nested message representing an address.
   message Address {
     string street = 1;
